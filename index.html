@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500&display=swap" rel="stylesheet">
+<title>給你的聖誕驚喜</title>
+<style>
+  :root{--red:#B74B2E;--cream:#F0F1D1;--tan:#C9A78B}
+  body{margin:0;min-height:100vh;background:var(--red);color:var(--cream);text-align:center;
+    font-family:"Shippori Mincho","Noto Serif TC","Songti TC","PMingLiU",serif;letter-spacing:.12em;
+    overflow-x:hidden;padding:56px 16px;box-sizing:border-box}
+  body::before{content:"";position:fixed;inset:14px;border:1px solid var(--tan);pointer-events:none}
+  .sub{font-size:12px;letter-spacing:.5em;color:var(--tan);margin:0}
+  h1{font-weight:500;font-size:28px;letter-spacing:.3em;margin:14px 0}
+  .lead{font-size:14px;margin:0 0 36px}
+  #doors{display:grid;grid-template-columns:repeat(2,130px);justify-content:center;gap:20px}
+  @media(min-width:560px){#doors{grid-template-columns:repeat(3,140px)}}
+  .day{aspect-ratio:3/4;position:relative;perspective:900px;border:0;padding:0;background:none;cursor:pointer;font:inherit}
+  .present,.door{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border-radius:70px 70px 3px 3px}
+ .present{background:var(--tan);color:var(--red);font-size:17px;padding:14px;box-sizing:border-box;line-height:1.6}
+  .door{background:var(--cream);color:var(--red);font-size:28px;transform-origin:left;
+    transition:transform .9s ease;box-shadow:0 8px 20px #0002}
+  .door::after{content:"";position:absolute;inset:7px;border:1px solid var(--tan);border-radius:64px 64px 2px 2px}
+  .day.open .door{transform:rotateY(-105deg)}
+  #box{position:fixed;inset:0;background:#3a1a12b3;z-index:10;display:flex;align-items:center;justify-content:center;
+    opacity:0;visibility:hidden;transition:.5s}
+  #box.show{opacity:1;visibility:visible}
+  #panel{background:var(--cream);color:var(--red);padding:12px;width:min(80vw,320px);max-height:80vh;overflow:auto;line-height:2.2}
+  #inner{border:1px solid var(--tan);padding:36px 22px 22px}
+  #panel img{max-width:100%;display:block;margin-top:14px}
+  #close{font:inherit;background:none;color:var(--red);border:0;border-bottom:1px solid var(--tan);cursor:pointer;padding:4px 14px}
+  .snow{position:fixed;top:-20px;border-radius:50%;background:var(--cream);pointer-events:none;animation:fall linear infinite;z-index:5}
+  @keyframes fall{50%{margin-left:30px}to{transform:translateY(110vh)}}
+</style>
+</head>
+<body>
+<p class="sub">MERRY CHRISTMAS</p>
+<h1>聖誕快樂</h1>
+<p class="lead">輕輕打開每一扇門</p>
+<div id="doors"></div>
+
+<div id="box">
+  <div id="panel"><div id="inner">
+    <div id="content"></div>
+    <p><button id="close">關閉</button></p>
+  </div></div>
+</div>
+<script>
+  const surprises = [
+    { icon:"The Beginning Of US", text:"我和你的相遇。", photo:"xmas/1.jpg" },
+    { icon:"Little Moments", text:"我最喜歡的一張合照。", photo:"xmas/2.jpg" },
+    { icon:"My favorite Person", text:"喜歡你的理由:和你在一起很快樂,鼓勵著我讓我勇敢跟做自己。", photo:"xmas/3.jpg" },
+    { icon:"Place We've Been ", text:"一起去過的地方。", photo:"xmas/4.jpg" },
+    { icon:"To More Memories Ahead", text:"未來還有很多回憶等著我們", photo:"xmas/5.jpg" },
+    { icon:"And The Story Goes On", text:"明年聖誕節也要一起過。", photo:"xmas/6.jpg" }
+  ];
+  const $ = id => document.getElementById(id);
+
+  surprises.forEach((s, n) => {
+    const b = document.createElement("button");
+    b.className = "day";
+b.innerHTML = `<span class="present">${s.icon}</span><span class="door">${["💌","📷","🥰","🗺️","✨","🎄"][n]}</span>`;
+    b.onclick = () => {
+      b.classList.add("open");
+      setTimeout(() => show(s), 600);
+    };
+    $("doors").appendChild(b);
+  });
+
+  function show(s) {
+    $("content").textContent = s.text;
+    if (s.photo) {
+      const img = document.createElement("img");
+      img.src = s.photo;
+      $("content").appendChild(img);
+    }
+    $("box").classList.add("show");
+  }
+  $("close").onclick = () => $("box").classList.remove("show");
+
+  for (let n = 0; n < 40; n++) {
+    const f = document.createElement("span");
+    f.className = "snow";
+    f.style.left = Math.random() * 100 + "vw";
+    f.style.width = f.style.height = 3 + Math.random() * 5 + "px";
+    f.style.opacity = .4 + Math.random() * .6;
+    f.style.animationDuration = 6 + Math.random() * 8 + "s";
+    f.style.animationDelay = -Math.random() * 14 + "s";
+    document.body.appendChild(f);
+  }
+</script>
+</body>
+</html>
